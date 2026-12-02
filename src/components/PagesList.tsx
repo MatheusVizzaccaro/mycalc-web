@@ -3,7 +3,6 @@ import React from "react";
 export interface Page {
     name: string;
     address: string;
-    selected: boolean;
 }
 
 interface PagesListProps {
@@ -11,6 +10,8 @@ interface PagesListProps {
 }
 
 export function PagesList({pages}:PagesListProps) {
+    const currentPath = window.location.pathname;
+
     return(
         <div className="flex flex-row gap-5 justify-center items-center">
             {pages.map((page, idx) => (
@@ -23,7 +24,7 @@ export function PagesList({pages}:PagesListProps) {
                             {page.name}
                         </a>
 
-                        {page.selected == true && (
+                        {page.address == currentPath && (
                             <div className="bg-gradient-to-r from-[#3B6FF5] to-[#5BD6B0] h-[3px] w-full rounded-lg"></div>
                         )}
                     </div>
